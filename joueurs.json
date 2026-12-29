@@ -6,7 +6,6 @@
       "1er, Championnats du monde 2026"
     ],
     "source": "https://liquipedia.net/pokemon/Pokemon_Championships/Worlds/2026/VGC",
-    "pays": "🇯🇵",
     "pseudo": "Watson",
     "photo": "https://d3b5hbhleqrkv6.cloudfront.net/player-photos/a49e37a7-6986-42a6-ae8b-ac975c0b5e20.png"
   },
@@ -17,7 +16,6 @@
       "1er, International Amérique du Nord 2026"
     ],
     "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/North_America/2026/VGC",
-    "pays": "🇮🇹",
     "pseudo": "cicciott"
   },
   "paul-chua": {
@@ -37,7 +35,6 @@
       "1er, International Amérique latine 2026"
     ],
     "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/Latin_America/2026/VGC",
-    "pays": "🇯🇵",
     "pseudo": "Kinugawa",
     "photo": "https://d3b5hbhleqrkv6.cloudfront.net/player-photos/354e3cac-8df1-48cf-8774-c3f59802c686.png"
   },
@@ -64,13 +61,11 @@
   "joao-felipe-leite": {
     "nom": "João Felipe Leite",
     "pseudo": "Thacrow",
-    "pays": "🇧🇷",
     "photo": "https://d3b5hbhleqrkv6.cloudfront.net/player-photos/5b0ed4c3-7ecc-4e20-a5f8-1a596435fcac.png",
-    "meilleurTournoi": "Top 16, Championnats du monde 2026",
+    "meilleurTournoi": "Top 4, Championnats du monde 2026",
     "palmares": [
-      "Top 16, Championnats du monde 2026"
-    ],
-    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/Worlds/2026/VGC"
+      "Top 4, Championnats du monde 2026"
+    ]
   },
   "shoma-honami": {
     "nom": "Shoma Honami",
@@ -90,19 +85,10 @@
   },
   "federico-camporesi": {
     "nom": "Federico Camporesi",
-    "meilleurTournoi": "9e-13e, International Amérique du Nord 2026",
+    "meilleurTournoi": "Vainqueur, International Amérique du Nord 2025",
     "palmares": [
-      "9e-13e, International Amérique du Nord 2026"
-    ],
-    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/North_America/2026/VGC"
-  },
-  "juan-salerno": {
-    "nom": "Juan Salerno",
-    "meilleurTournoi": "1er, Régional de Santiago 2026",
-    "palmares": [
-      "1er, Régional de Santiago 2026"
-    ],
-    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/Regional/Santiago/2026/VGC"
+      "Vainqueur, International Amérique du Nord 2025"
+    ]
   },
   "hiroshi-onishi": {
     "nom": "Hiroshi Onishi",
@@ -119,5 +105,19 @@
       "3e, Championnats du monde 2026"
     ],
     "source": "https://bulbapedia.bulbagarden.net/wiki/VGC"
+  },
+  "mickael-der-beste": {
+    "nom": "Mickael Der Beste"
+  },
+  "poke-alex": {
+    "nom": "Poke Alex"
+  },
+  "juan-salerno": {
+    "nom": "Juan Salerno",
+    "meilleurTournoi": "1er, Régional de Santiago 2026",
+    "palmares": [
+      "1er, Régional de Santiago 2026"
+    ],
+    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/Regional/Santiago/2026/VGC"
   }
 }
