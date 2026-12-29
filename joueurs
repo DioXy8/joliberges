@@ -1,0 +1,50 @@
+{
+  "takuma-yamazaki": {
+    "nom": "Takuma Yamazaki",
+    "meilleurTournoi": "1er, Championnats du monde 2026",
+    "palmares": [
+      "1er, Championnats du monde 2026"
+    ],
+    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/Worlds/2026/VGC"
+  },
+  "francesco-pio-pero": {
+    "nom": "Francesco Pio Pero",
+    "meilleurTournoi": "1er, International Amérique du Nord 2026",
+    "palmares": [
+      "1er, International Amérique du Nord 2026"
+    ],
+    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/North_America/2026/VGC"
+  },
+  "paul-chua": {
+    "nom": "Paul Chua",
+    "meilleurTournoi": "1er, International Europe 2026",
+    "palmares": [
+      "1er, International Europe 2026"
+    ],
+    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/Europe/2026/VGC"
+  },
+  "yuma-kinugawa": {
+    "nom": "Yuma Kinugawa",
+    "meilleurTournoi": "1er, International Amérique latine 2026",
+    "palmares": [
+      "1er, International Amérique latine 2026"
+    ],
+    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/Latin_America/2026/VGC"
+  },
+  "eric-rios": {
+    "nom": "Eric Rios",
+    "meilleurTournoi": "2e, International Amérique du Nord 2026",
+    "palmares": [
+      "2e, International Amérique du Nord 2026"
+    ],
+    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/North_America/2026/VGC"
+  },
+  "wolfe-glick": {
+    "nom": "Wolfe Glick",
+    "meilleurTournoi": "3e-4e, International Amérique du Nord 2026",
+    "palmares": [
+      "3e-4e, International Amérique du Nord 2026"
+    ],
+    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/North_America/2026/VGC"
+  }
+}
