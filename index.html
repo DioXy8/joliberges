@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ladder Pokémon Champions</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#14213d;--soft:#5a6784;--line:#d5ddeb;--main:#2746c7;--star:#b7791f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1528;--card:#172039;--ink:#eef2fb;--soft:#a3b0cc;--line:#2b375a;--main:#8ea4ff;--star:#f2c14e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}
+a{color:var(--main)}
+h1{font-size:2rem;margin:.3em 0}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a[aria-current]{font-weight:700;text-decoration:none;border-bottom:3px solid}
+input{width:100%;padding:10px;margin:12px 0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.star{color:var(--star)}
+.soft{color:var(--soft)}
+.fiche{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.fiche img{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid var(--star)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+dl div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+dt{color:var(--soft)}dd{margin:0;font-size:1.4rem;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Ladder Pokémon Champions</h1>
+<nav>
+<a href="#doubles">Doubles</a><a href="#simple">Simple</a><a href="#pokemon">Pokémon</a><a href="#connus">Joueurs connus</a>
+</nav>
+<div id="vue" aria-live="polite"></div>
+<p class="soft">Données : <a href="https://metaroll.app">MetaRoll</a>. Projet de fan non officiel.</p>
+</main>
+<script>
+const API='https://metaroll.app/api/v1';
+const vue=document.getElementById('vue');
+const cache=new Map();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+async function get(url){
+  const c=cache.get(url);
+  if(c&&Date.now()-c.t<300000)return c.d;
+  const r=await fetch(url);
+  if(!r.ok)throw new Error(`HTTP ${r.status} sur ${url}`);
+  const d=await r.json();
+  cache.set(url,{d,t:Date.now()});
+  return d;
+}
+const connus=()=>get('joueurs.json').catch(()=>({}));
+const date=d=>new Date(d).toLocaleString('fr-FR');
+const table=(tete,lignes)=>`<div class="scroll"><table><tr>${tete.map(t=>`<th>${t}</th>`).join('')}</tr>${lignes.join('')}</table></div>`;
+function recherche(){
+  const i=vue.querySelector('input');
+  i.oninput=()=>vue.querySelectorAll('tr:has(td)').forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(i.value.toLowerCase()));
+}
+async function ladder(simple){
+  const [d,k]=await Promise.all([get(`${API}/${simple?'singles/':''}ladder.json`),connus()]);
+  return `<p class="soft">Relevé du ${date(d.capturedAt)}</p><input placeholder="Chercher un joueur ou un pays" aria-label="Chercher">`+
+  table(['Rang','Joueur','Rating','V / D','Pays'],d.entries.map(j=>`<tr><td>${j.rank}</td><td><a href="#joueur/${encodeURIComponent(j.id)}">${esc(j.name)}</a>${Object.entries(k).some(([c,f])=>(f.id||c)===j.id)?' <span class="star" title="Joueur connu">★</span>':''}</td><td>${j.rating.toFixed(1)}</td><td>${j.wins} / ${j.losses}</td><td>${esc(j.country?.flag)} ${esc(j.country?.name)}</td></tr>`));
+}
+async function pokemon(){
+  const d=await get(`${API}/ranking.json`);
+  return `<input placeholder="Chercher un Pokémon" aria-label="Chercher">`+table(['Rang','Pokémon'],d.entries.map(p=>`<tr><td>${p.rank}</td><td><a href="#mon/${esc(p.id)}">${esc(p.name)}</a></td></tr>`));
+}
+async function mon(id){
+  const {entry:p}=await get(`${API}/pokemon/${encodeURIComponent(id)}.json`);
+  const bloc=(t,l)=>`<h3>${t}</h3>`+table(['Nom','%'],(l||[]).slice(0,8).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.percent??''}</td></tr>`));
+  return `<h2>${esc(p.name)} (n° ${p.rank})</h2>`+bloc('Attaques',p.moves)+bloc('Objets',p.items)+bloc('Talents',p.abilities)+bloc('Natures',p.natures);
+}
+async function listeConnus(){
+  const k=await connus();
+  const l=Object.entries(k).map(([id,j])=>`<li><a href="#joueur/${encodeURIComponent(id)}">${esc(j.nom)}</a></li>`);
+  return l.length?`<ul>${l.join('')}</ul>`:'<p>Aucun joueur pour le moment. Ajoute-en dans joueurs.json.</p>';
+}
+// Cherche le joueur dans la saison en cours et les saisons archivées, en doubles et en simple
+async function carriere(id){
+  const [k,idx]=await Promise.all([connus(),get(`${API}/index.json`)]);
+  const saisons=['',...(idx.pastSeasons||[]).map(s=>`seasons/${s}/`)];
+  const res=(await Promise.all(saisons.flatMap(s=>['','singles/'].map(async m=>{
+    try{
+      const d=await get(`${API}/${s}${m}ladder.json`);
+      const j=d.entries.find(e=>e.id===ladderId);
+      return j&&{...j,saison:d.season||s.split('/')[1]||idx.season||'actuelle',mode:m?'Simple':'Doubles'};
+    }catch{return null}
+  })))).filter(Boolean);
+  const f=k[id]||Object.values(k).find(x=>x.id===id)||{};
+  const ladderId=f.id||id;
+  const nom=f.nom||res[0]?.name||'Joueur';
+  const best=[...res].sort((a,b)=>a.rank-b.rank)[0];
+  const max=res.length?Math.max(...res.map(r=>r.rating)).toFixed(1):'–';
+  const liste=(t,l)=>l?.length?`<h3>${t}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  return `<div class="fiche">${f.photo?`<img src="${esc(f.photo)}" alt="Photo de ${esc(nom)}">`:''}<div><h2>${esc(nom)}</h2><p>${esc(f.bio)}</p></div></div>
+  <dl><div><dt>Meilleur rang au ladder</dt><dd>${best?`${best.rank}e (${best.mode}, ${esc(best.saison)})`:'Hors top 1000'}</dd></div>
+  <div><dt>Meilleur rating relevé</dt><dd>${max}</dd></div>
+  <div><dt>Meilleur résultat en tournoi</dt><dd>${esc(f.meilleurTournoi||'Non renseigné')}</dd></div></dl>
+  ${liste('Palmarès',f.palmares)}
+  <h3>Saisons</h3>${table(['Saison','Mode','Rang','Rating','V / D'],res.map(r=>`<tr><td>${esc(r.saison)}</td><td>${r.mode}</td><td>${r.rank}</td><td>${r.rating.toFixed(1)}</td><td>${r.wins} / ${r.losses}</td></tr>`))}
+  <p class="soft">${res.length?'Identifiant ladder : '+esc(ladderId):'Aucun compte ladder relié à ce joueur.'}${f.source?` · <a href="${esc(f.source)}">Source Liquipedia (CC BY-SA)</a>`:''}</p>`;
+}
+let tour=0;
+async function afficher(silencieux){
+  const n=++tour;
+  const [page,arg]=(location.hash.slice(1)||'doubles').split('/');
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page));
+  if(!silencieux)vue.innerHTML='<p>Chargement…</p>';
+  try{
+    const h=await(page==='joueur'?carriere(decodeURIComponent(arg)):page==='mon'?mon(arg):page==='pokemon'?pokemon():page==='connus'?listeConnus():ladder(page==='simple'));
+    if(n!==tour)return;
+    const saisi=vue.querySelector('input')?.value;
+    vue.innerHTML=h;
+    const i=vue.querySelector('input');
+    if(i){recherche();if(silencieux&&saisi){i.value=saisi;i.oninput()}}
+  }catch(e){
+    if(n===tour&&!silencieux)vue.innerHTML=`<p>Impossible de charger les données : ${esc(e.message)}</p><p>Ouvre le site depuis son adresse en ligne (GitHub Pages) : l'aperçu de Claude bloque les appels externes.</p>`;
+  }
+}
+addEventListener('hashchange',()=>afficher());
+setInterval(()=>afficher(true),300000);
+afficher();
+</script>
+</body>
+</html>
