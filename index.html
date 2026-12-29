@@ -3,50 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ladder Pokémon Champions</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<title>Le musée du VGC</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i class="da"></i><i class="db"></i><i class="cut"></i><b class="ruler"></b></div>
-<main class="stage" id="stage" data-state="idle">
-<h1 class="sr-only">Ladder Pokémon Champions</h1>
-<section class="arena"><div class="side" data-side="A"><a class="ball" href="#doubles" data-active="false" aria-label="Ladder doubles"><svg viewBox="0 0 200 200" aria-hidden="true">
-            <defs>
-              <radialGradient id="top-A" cx="32%" cy="22%" r="90%"><stop offset="0" style="stop-color:#8fb0ff"/><stop offset="1" style="stop-color:#2f55e0"/></radialGradient>
-              <radialGradient id="bot-A" cx="32%" cy="26%" r="95%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d1e6"/></radialGradient>
-              <radialGradient id="glow-A"><stop offset="0" stop-color="#9db8ff"/><stop offset="1" stop-color="#9db8ff" stop-opacity="0"/></radialGradient>
-            </defs>
-            <circle class="glow" cx="100" cy="100" r="80" fill="url(#glow-A)"/>
-            <g class="bottom"><path d="M10 100a90 90 0 0 0 180 0z" fill="url(#bot-A)" stroke="#10131c" stroke-width="8" stroke-linejoin="round"/></g>
-            <g class="top"><path d="M10 100a90 90 0 0 1 180 0z" fill="url(#top-A)" stroke="#10131c" stroke-width="8" stroke-linejoin="round"/>
-              <ellipse cx="64" cy="54" rx="24" ry="11" fill="#fff" opacity=".4" transform="rotate(-35 64 54)"/></g>
-            <circle cx="100" cy="100" r="27" fill="#10131c"/><circle class="core" cx="100" cy="100" r="16" fill="#f4f6fb"/>
-          </svg></a><a class="cap" href="#doubles">Ladder doubles</a></div><div class="vs" aria-hidden="true">VS</div><div class="side" data-side="B"><a class="ball" href="#simple" data-active="false" aria-label="Ladder simple"><svg viewBox="0 0 200 200" aria-hidden="true">
-            <defs>
-              <radialGradient id="top-B" cx="32%" cy="22%" r="90%"><stop offset="0" style="stop-color:#ffc07a"/><stop offset="1" style="stop-color:#f0620f"/></radialGradient>
-              <radialGradient id="bot-B" cx="32%" cy="26%" r="95%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d2c9"/></radialGradient>
-              <radialGradient id="glow-B"><stop offset="0" stop-color="#ffb877"/><stop offset="1" stop-color="#ffb877" stop-opacity="0"/></radialGradient>
-            </defs>
-            <circle class="glow" cx="100" cy="100" r="80" fill="url(#glow-B)"/>
-            <g class="bottom"><path d="M10 100a90 90 0 0 0 180 0z" fill="url(#bot-B)" stroke="#10131c" stroke-width="8" stroke-linejoin="round"/></g>
-            <g class="top"><path d="M10 100a90 90 0 0 1 180 0z" fill="url(#top-B)" stroke="#10131c" stroke-width="8" stroke-linejoin="round"/>
-              <ellipse cx="64" cy="54" rx="24" ry="11" fill="#fff" opacity=".4" transform="rotate(-35 64 54)"/></g>
-            <circle cx="100" cy="100" r="27" fill="#10131c"/><circle class="core" cx="100" cy="100" r="16" fill="#f4f6fb"/>
-          </svg></a><a class="cap" href="#simple">Ladder simple</a></div></section>
-</main>
-<div class="wrap">
-<nav class="tabs"><a href="#pokemon">Pokémon</a><a href="#connus">Joueurs connus</a></nav>
-<div id="vue" aria-live="polite"></div>
-<p class="subtitle">Données : <a href="https://metaroll.app">MetaRoll</a>. Projet de fan non officiel.</p>
-</div>
+<header><a class="logo" href="#">Le musée du VGC</a>
+<nav><a href="#">Joueurs</a><a href="#doubles"><i class="ball"></i>Ladder doubles</a><a href="#simple"><i class="ball b"></i>Ladder simple</a><a href="#pokemon">Pokémon</a></nav></header>
+<main id="vue" aria-live="polite"></main>
+<footer>Données : <a href="https://metaroll.app">MetaRoll</a>, Liquipedia, PokeAPI. Photos : <a href="https://worldcupvgc.com">Victory Road</a>. Projet de fan non officiel.</footer>
 <script>
-const API='https://metaroll.app/api/v1';
-const vue=document.getElementById('vue');
-const cache=new Map();
+const API='https://metaroll.app/api/v1',PK='https://pokeapi.co/api/v2';
+const IMG='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites';
+const TYPES='normal fighting flying poison ground rock bug ghost steel fire water grass electric psychic ice dragon dark fairy'.split(' ');
+const vue=document.getElementById('vue'),cache=new Map();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const slug=s=>String(s).toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 async function get(url){
   const c=cache.get(url);
   if(c&&Date.now()-c.t<300000)return c.d;
@@ -56,78 +28,99 @@ async function get(url){
   cache.set(url,{d,t:Date.now()});
   return d;
 }
-const connus=()=>get('joueurs.json').catch(()=>({}));
-const date=d=>new Date(d).toLocaleString('fr-FR');
-const table=(tete,lignes)=>`<div class="table-card"><table><tr>${tete.map(t=>`<th>${t}</th>`).join('')}</tr>${lignes.join('')}</table></div>`;
-function recherche(){
-  const i=vue.querySelector('input');
-  i.oninput=()=>vue.querySelectorAll('tr:has(td)').forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(i.value.toLowerCase()));
+const joueurs=()=>get('joueurs.json').catch(()=>({}));
+let dex;
+async function sprites(){
+  if(dex)return dex;
+  try{
+    const l=(await get(`${PK}/pokemon?limit=2000`)).results.map(p=>[p.name,p.url.split('/').at(-2)]);
+    const m=new Map(l);
+    return dex=nom=>{
+      const s=slug(nom),id=m.get(s)||l.find(([n])=>n.startsWith(s+'-'))?.[1];
+      return id?`<img class="sprite" src="${IMG}/pokemon/${id}.png" alt="" loading="lazy">`:'';
+    };
+  }catch{return()=>''}
+}
+async function type(move){
+  try{
+    const n=TYPES.indexOf((await get(`${PK}/move/${slug(move)}`)).type.name)+1;
+    return n?`<img class="type" src="${IMG}/types/generation-ix/scarlet-violet/${n}.png" alt="${TYPES[n-1]}">`:'';
+  }catch{return''}
+}
+const table=(tete,lignes)=>`<div class="box"><table><tr>${tete.map(t=>`<th>${t}</th>`).join('')}</tr>${lignes.join('')}</table></div>`;
+const champ=t=>`<input type="search" placeholder="${t}" aria-label="${t}">`;
+
+async function musee(){
+  const k=await joueurs();
+  const cartes=Object.entries(k).map(([cle,j])=>`<a class="carte" href="#joueur/${encodeURIComponent(cle)}">
+    <div class="portrait">${j.photo?`<img src="${esc(j.photo)}" alt="" loading="lazy">`:`<span>${esc(j.nom.split(' ').map(m=>m[0]).join(''))}</span>`}</div>
+    <h2>${esc(j.nom)}</h2><p class="pseudo">${esc(j.pays)} ${esc(j.pseudo)}</p><p class="titre">${esc(j.meilleurTournoi)}</p></a>`);
+  return `<h1>Les joueurs qui ont marqué le VGC</h1>${champ('Chercher un joueur')}<div class="galerie">${cartes.join('')}</div>`;
 }
 async function ladder(simple){
-  const [d,k]=await Promise.all([get(`${API}/${simple?'singles/':''}ladder.json`),connus()]);
-  return `<p class="subtitle">Relevé du ${date(d.capturedAt)}</p><input class="url-input" placeholder="Chercher un joueur ou un pays" aria-label="Chercher">`+
-  table(['Rang','Joueur','Rating','V / D','Pays'],d.entries.map(j=>`<tr><td>${j.rank}</td><td><a href="#joueur/${encodeURIComponent(j.id)}">${esc(j.name)}</a>${Object.entries(k).some(([c,f])=>(f.id||c)===j.id)?' <span class="known-star" title="Joueur connu">★</span>':''}</td><td>${j.rating.toFixed(1)}</td><td>${j.wins} / ${j.losses}</td><td>${esc(j.country?.flag)} ${esc(j.country?.name)}</td></tr>`));
+  const [d,k]=await Promise.all([get(`${API}/${simple?'singles/':''}ladder.json`),joueurs()]);
+  const connus=new Set(Object.values(k).map(j=>String(j.id)));
+  return `<h1>Ladder ${simple?'simple':'doubles'}</h1><p class="soft">Relevé du ${new Date(d.capturedAt).toLocaleString('fr-FR')}</p>${champ('Chercher un joueur ou un pays')}`+
+  table(['Rang','Joueur','Rating','V / N / D','Pays'],d.entries.map(j=>`<tr><td>${j.rank}</td><td><a href="#joueur/${encodeURIComponent(j.id)}">${esc(j.name)}</a>${connus.has(String(j.id))?' ★':''}</td><td>${j.rating.toFixed(1)}</td><td>${j.wins} / ${j.draws??0} / ${j.losses}</td><td>${esc(j.country?.flag)} ${esc(j.country?.name)}</td></tr>`));
 }
 async function pokemon(){
-  const d=await get(`${API}/ranking.json`);
-  return `<input class="url-input" placeholder="Chercher un Pokémon" aria-label="Chercher">`+table(['Rang','Pokémon'],d.entries.map(p=>`<tr><td>${p.rank}</td><td><a href="#mon/${esc(p.id)}">${esc(p.name)}</a></td></tr>`));
+  const [d,sp]=await Promise.all([get(`${API}/ranking.json`),sprites()]);
+  return `<h1>Pokémon les plus joués</h1>${champ('Chercher un Pokémon')}<div class="mons">${d.entries.map(p=>`<a class="mon" href="#mon/${esc(p.id)}">${sp(p.name)}<b>${esc(p.name)}</b><small>n° ${p.rank}</small></a>`).join('')}</div>`;
 }
 async function mon(id){
-  const {entry:p}=await get(`${API}/pokemon/${encodeURIComponent(id)}.json`);
-  const bloc=(t,l)=>`<h3>${t}</h3>`+table(['Nom','%'],(l||[]).slice(0,8).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.percent??''}</td></tr>`));
-  return `<h2>${esc(p.name)} (n° ${p.rank})</h2>`+bloc('Attaques',p.moves)+bloc('Objets',p.items)+bloc('Talents',p.abilities)+bloc('Natures',p.natures);
+  const [{entry:p},sp]=await Promise.all([get(`${API}/pokemon/${encodeURIComponent(id)}.json`),sprites()]);
+  const bloc=async(titre,liste,icone)=>{
+    const l=await Promise.all((liste||[]).slice(0,8).map(async x=>`<li style="--p:${Number(x.percent)||0}%">${icone?await icone(x.name):''}<span>${esc(x.name)}</span><b>${x.percent==null?'':x.percent+' %'}</b></li>`));
+    return `<section class="box"><h3>${titre}</h3><ul class="usage">${l.join('')}</ul></section>`;
+  };
+  const objet=n=>`<img class="objet" src="${IMG}/items/${slug(n)}.png" alt="" onerror="this.remove()">`;
+  const blocs=await Promise.all([bloc('Attaques',p.moves,type),bloc('Objets',p.items,objet),bloc('Talents',p.abilities),bloc('Natures',p.natures),bloc('Coéquipiers',p.teammates,sp)]);
+  return `<div class="tete">${sp(p.name)}<h1>${esc(p.name)} <small>n° ${p.rank}</small></h1></div><div class="blocs">${blocs.join('')}</div>`;
 }
-async function listeConnus(){
-  const k=await connus();
-  const l=Object.entries(k).map(([id,j])=>`<li><a href="#joueur/${encodeURIComponent(id)}">${esc(j.nom)}</a></li>`);
-  return l.length?`<ul>${l.join('')}</ul>`:'<p>Aucun joueur pour le moment. Ajoute-en dans joueurs.json.</p>';
-}
-// Cherche le joueur dans la saison en cours et les saisons archivées, en doubles et en simple
-async function carriere(id){
-  const [k,idx]=await Promise.all([connus(),get(`${API}/index.json`)]);
-  const saisons=['',...(idx.pastSeasons||[]).map(s=>`seasons/${s}/`)];
-  const res=(await Promise.all(saisons.flatMap(s=>['','singles/'].map(async m=>{
+async function carriere(cle){
+  const k=await joueurs();
+  const f=k[cle]||Object.values(k).find(j=>String(j.id)===cle)||{};
+  const id=String(f.id||cle),erreurs=[],res=[];
+  const idx=await get(`${API}/index.json`).catch(e=>(erreurs.push(e.message),{}));
+  for(const s of ['',...(idx.pastSeasons||[]).map(s=>`seasons/${s}/`)])for(const m of ['','singles/']){
     try{
       const d=await get(`${API}/${s}${m}ladder.json`);
-      const j=d.entries.find(e=>e.id===ladderId);
-      return j&&{...j,saison:d.season||s.split('/')[1]||idx.season||'actuelle',mode:m?'Simple':'Doubles'};
-    }catch{return null}
-  })))).filter(Boolean);
-  const f=k[id]||Object.values(k).find(x=>x.id===id)||{};
-  const ladderId=f.id||id;
-  const nom=f.nom||res[0]?.name||'Joueur';
+      const j=d.entries.find(e=>String(e.id)===id);
+      if(j)res.push({...j,saison:d.season||s.split('/')[1]||idx.season||'en cours',mode:m?'Simple':'Doubles'});
+    }catch(e){erreurs.push(e.message)}
+  }
+  const nom=f.nom||res[0]?.name||'Joueur introuvable';
   const best=[...res].sort((a,b)=>a.rank-b.rank)[0];
-  const max=res.length?Math.max(...res.map(r=>r.rating)).toFixed(1):'–';
-  const liste=(t,l)=>l?.length?`<h3>${t}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-  return `<div class="player-header">${f.photo?`<img src="${esc(f.photo)}" alt="Photo de ${esc(nom)}">`:''}<div><h2>${esc(nom)}</h2><p>${esc(f.bio)}</p></div></div>
-  <dl class="stats-grid"><div><dt>Meilleur rang au ladder</dt><dd>${best?`${best.rank}e (${best.mode}, ${esc(best.saison)})`:'Hors top 1000'}</dd></div>
-  <div><dt>Meilleur rating relevé</dt><dd>${max}</dd></div>
-  <div><dt>Meilleur résultat en tournoi</dt><dd>${esc(f.meilleurTournoi||'Non renseigné')}</dd></div></dl>
-  ${liste('Palmarès',f.palmares)}
-  <h3>Saisons</h3>${table(['Saison','Mode','Rang','Rating','V / D'],res.map(r=>`<tr><td>${esc(r.saison)}</td><td>${r.mode}</td><td>${r.rank}</td><td>${r.rating.toFixed(1)}</td><td>${r.wins} / ${r.losses}</td></tr>`))}
-  <p class="subtitle">${res.length?'Identifiant ladder : '+esc(ladderId):'Aucun compte ladder relié à ce joueur.'}${f.source?` · <a href="${esc(f.source)}">Source Liquipedia (CC BY-SA)</a>`:''}</p>`;
+  const stat=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;
+  return `<div class="tete">${f.photo?`<img class="photo" src="${esc(f.photo)}" alt="Photo de ${esc(nom)}">`:''}<div><h1>${esc(nom)}</h1><p class="soft">${esc(f.pays)} ${esc(f.pseudo)}</p></div></div>
+  <dl>${f.meilleurTournoi?stat('Meilleur résultat en tournoi',esc(f.meilleurTournoi)):''}
+  ${best?stat('Meilleur rang au ladder',`${best.rank}e en ${best.mode.toLowerCase()}`)+stat('Meilleur rating relevé',Math.max(...res.map(r=>r.rating)).toFixed(1)):''}</dl>
+  ${f.palmares?.length?`<h3>Palmarès</h3><ul>${f.palmares.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${res.length?'<h3>Ladder</h3>'+table(['Saison','Mode','Rang','Rating','V / N / D'],res.map(r=>`<tr><td>${esc(r.saison)}</td><td>${r.mode}</td><td>${r.rank}</td><td>${r.rating.toFixed(1)}</td><td>${r.wins} / ${r.draws??0} / ${r.losses}</td></tr>`))
+    :`<p class="soft">${f.nom&&!f.id?'Compte ladder pas encore relié.':'Aucune ligne de ladder trouvée pour ce compte.'}</p>`}
+  ${erreurs.length?`<p class="erreur">${esc(erreurs[0])}</p>`:''}
+  ${f.source?`<p><a href="${esc(f.source)}">Source du résultat</a></p>`:''}`;
 }
 let tour=0;
 async function afficher(silencieux){
-  const n=++tour;
-  const [page,arg]=location.hash.slice(1).split('/');
-  document.getElementById('stage').dataset.state=page?'active':'idle';
-  document.querySelectorAll('.ball').forEach(b=>b.dataset.active=String(b.hash==='#'+page));
-  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page));
-  if(!page){vue.innerHTML='';return}
+  const n=++tour,[page,arg]=location.hash.slice(1).split('/');
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+page));
+  const saisi=vue.querySelector('input')?.value;
   if(!silencieux)vue.innerHTML='<p>Chargement…</p>';
   try{
-    const h=await(page==='joueur'?carriere(decodeURIComponent(arg)):page==='mon'?mon(arg):page==='pokemon'?pokemon():page==='connus'?listeConnus():ladder(page==='simple'));
+    const h=await(page==='joueur'?carriere(decodeURIComponent(arg)):page==='mon'?mon(arg):page==='pokemon'?pokemon():page==='doubles'||page==='simple'?ladder(page==='simple'):musee());
     if(n!==tour)return;
-    const saisi=vue.querySelector('input')?.value;
     vue.innerHTML=h;
     const i=vue.querySelector('input');
-    if(i){recherche();if(silencieux&&saisi){i.value=saisi;i.oninput()}}
+    if(i){
+      i.oninput=()=>vue.querySelectorAll('tr:has(td),.carte,.mon').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(i.value.toLowerCase()));
+      if(silencieux&&saisi){i.value=saisi;i.oninput()}
+    }
   }catch(e){
-    if(n===tour&&!silencieux)vue.innerHTML=`<p>Impossible de charger les données : ${esc(e.message)}</p><p>Ouvre le site depuis son adresse en ligne (GitHub Pages) : l'aperçu de Claude bloque les appels externes.</p>`;
+    if(n===tour&&!silencieux)vue.innerHTML=`<p class="erreur">Impossible de charger les données : ${esc(e.message)}</p>`;
   }
 }
-addEventListener('hashchange',()=>afficher());
+addEventListener('hashchange',()=>{scrollTo(0,0);afficher()});
 setInterval(()=>afficher(true),300000);
 afficher();
 </script>
