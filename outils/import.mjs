@@ -28,5 +28,12 @@ for(const e of equipes){
   console.log(e,liens.size);
 }
 if(Object.keys(joueurs).length<100)throw new Error('Trop peu de joueurs trouvés : la structure du site a changé');
+const PAYS=["Japan", "China", "France", "Germany", "United Kingdom", "Spain", "United States", "Canada", "India", "Australia", "Italy"];
+const EXTRA=["driss-habi", "eduardo-cunha", "ismael-hoggui", "izhaq-hoggui", "khalil-hoggui", "joao-felipe-leite"];
+const F={"Japan": "🇯🇵", "China": "🇨🇳", "France": "🇫🇷", "Germany": "🇩🇪", "United Kingdom": "🇬🇧", "Spain": "🇪🇸", "United States": "🇺🇸", "Canada": "🇨🇦", "India": "🇮🇳", "Australia": "🇦🇺", "Italy": "🇮🇹", "Algeria": "🇩🇿", "Morocco": "🇲🇦", "Brazil": "🇧🇷", "Portugal": "🇵🇹"};
+for(const [c,j] of Object.entries(joueurs)){
+  if(!PAYS.includes(j.pays)&&!EXTRA.includes(c))delete joueurs[c];
+  else if(F[j.pays])j.pays=F[j.pays]+' '+j.pays;
+}
 writeFileSync('cdm.json',JSON.stringify(joueurs,null,1));
 console.log(Object.keys(joueurs).length,'joueurs');
