@@ -18,7 +18,15 @@ const IMG='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites';
 const TYPES='normal fighting flying poison ground rock bug ghost steel fire water grass electric psychic ice dragon dark fairy'.split(' ');
 const vue=document.getElementById('vue'),cache=new Map();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const slug=s=>String(s).toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/♀/g,'-f').replace(/♂/g,'-m').replace(/['’.%:]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ALIAS={'maushold':'maushold-family-of-four','maushold-four':'maushold-family-of-four','maushold-three':'maushold-family-of-three'};
+function trouve(liste,nom){
+  const m=new Map(liste),s=slug(nom);
+  const essais=[ALIAS[s],s,s.replace(/-f$/,'-female').replace(/-m$/,'-male'),s.replace(/-f-/,'-female-').replace(/-m-/,'-male-'),s.replace(/^(tauros-paldea-\w+)$/,'$1-breed'),s+'-male'];
+  for(const e of essais)if(m.has(e))return m.get(e);
+  const parts=s.split('-');
+  while(parts.length){const p=parts.join('-');const x=m.get(p)??liste.find(([n])=>n.startsWith(p+'-'))?.[1];if(x)return x;parts.pop()}
+}
 async function get(url){
   const c=cache.get(url);
   if(c&&Date.now()-c.t<300000)return c.d;
@@ -28,16 +36,20 @@ async function get(url){
   cache.set(url,{d,t:Date.now()});
   return d;
 }
-const joueurs=()=>get('joueurs.json').catch(()=>({}));
+async function joueurs(){
+  const [auto,main]=await Promise.all(['cdm.json','joueurs.json'].map(f=>get(f).catch(()=>({}))));
+  const k={...auto};
+  for(const [c,j] of Object.entries(main))k[c]={...k[c],...j};
+  return k;
+}
 let dex;
 async function sprites(){
   if(dex)return dex;
   try{
     const l=(await get(`${PK}/pokemon?limit=2000`)).results.map(p=>[p.name,p.url.split('/').at(-2)]);
-    const m=new Map(l);
     return dex=nom=>{
-      const s=slug(nom),id=m.get(s)||l.find(([n])=>n.startsWith(s+'-'))?.[1];
-      return id?`<img class="sprite" src="${IMG}/pokemon/${id}.png" alt="" loading="lazy">`:'';
+      const id=trouve(l,nom);
+      return id?`<img class="sprite" src="${IMG}/pokemon/other/home/${id}.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='${IMG}/pokemon/other/official-artwork/${id}.png'">`:'';
     };
   }catch{return()=>''}
 }
@@ -52,10 +64,10 @@ const champ=t=>`<input type="search" placeholder="${t}" aria-label="${t}">`;
 
 async function musee(){
   const k=await joueurs();
-  const cartes=Object.entries(k).map(([cle,j])=>`<a class="carte" href="#joueur/${encodeURIComponent(cle)}">
-    <div class="portrait">${j.photo?`<img src="${esc(j.photo)}" alt="" loading="lazy">`:`<span>${esc(j.nom.split(' ').map(m=>m[0]).join(''))}</span>`}</div>
-    <h2>${esc(j.nom)}</h2><p class="pseudo">${esc(j.pays)} ${esc(j.pseudo)}</p><p class="titre">${esc(j.meilleurTournoi)}</p></a>`);
-  return `<h1>Les joueurs qui ont marqué le VGC</h1>${champ('Chercher un joueur')}<div class="galerie">${cartes.join('')}</div>`;
+  const livres=Object.entries(k).sort((x,y)=>!!y[1].meilleurTournoi-!!x[1].meilleurTournoi).map(([cle,j])=>`<div class="case"><a class="livre c${[...cle].reduce((t,c)=>t+c.charCodeAt(0),0)%4}" href="#joueur/${encodeURIComponent(cle)}">
+    <span class="portrait">${j.photo?`<img src="${esc(j.photo)}" alt="" loading="lazy">`:`<span>${esc(j.nom.split(' ').map(m=>m[0]).join(''))}</span>`}</span>
+    <h2>${esc(j.nom)}</h2><span class="pseudo">${esc(j.pays)} ${esc(j.pseudo)}</span><span class="titre">${esc(j.meilleurTournoi)}</span></a></div>`);
+  return `<h1>La bibliothèque des joueurs</h1>${champ('Chercher un joueur ou un pays')}<div class="etageres">${livres.join('')}</div>`;
 }
 async function ladder(simple){
   const [d,k]=await Promise.all([get(`${API}/${simple?'singles/':''}ladder.json`),joueurs()]);
@@ -65,7 +77,7 @@ async function ladder(simple){
 }
 async function pokemon(){
   const [d,sp]=await Promise.all([get(`${API}/ranking.json`),sprites()]);
-  return `<h1>Pokémon les plus joués</h1>${champ('Chercher un Pokémon')}<div class="mons">${d.entries.map(p=>`<a class="mon" href="#mon/${esc(p.id)}">${sp(p.name)}<b>${esc(p.name)}</b><small>n° ${p.rank}</small></a>`).join('')}</div>`;
+  return `<h1>Pokémon les plus joués</h1>${champ('Chercher un Pokémon')}<div class="mons">${d.entries.map(p=>`<a class="mon" href="#mon/${esc(p.id)}">${sp(p.name)}<b>${esc(p.name)}</b><small>#${p.rank}</small></a>`).join('')}</div>`;
 }
 async function mon(id){
   const [{entry:p},sp]=await Promise.all([get(`${API}/pokemon/${encodeURIComponent(id)}.json`),sprites()]);
@@ -75,7 +87,7 @@ async function mon(id){
   };
   const objet=n=>`<img class="objet" src="${IMG}/items/${slug(n)}.png" alt="" onerror="this.remove()">`;
   const blocs=await Promise.all([bloc('Attaques',p.moves,type),bloc('Objets',p.items,objet),bloc('Talents',p.abilities),bloc('Natures',p.natures),bloc('Coéquipiers',p.teammates,sp)]);
-  return `<div class="tete">${sp(p.name)}<h1>${esc(p.name)} <small>n° ${p.rank}</small></h1></div><div class="blocs">${blocs.join('')}</div>`;
+  return `<div class="tete">${sp(p.name)}<h1>${esc(p.name)} <small>#${p.rank}</small></h1></div><article class="ouvrage blocs">${blocs.join('')}</article>`;
 }
 async function carriere(cle){
   const k=await joueurs();
@@ -92,14 +104,14 @@ async function carriere(cle){
   const nom=f.nom||res[0]?.name||'Joueur introuvable';
   const best=[...res].sort((a,b)=>a.rank-b.rank)[0];
   const stat=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;
-  return `<div class="tete">${f.photo?`<img class="photo" src="${esc(f.photo)}" alt="Photo de ${esc(nom)}">`:''}<div><h1>${esc(nom)}</h1><p class="soft">${esc(f.pays)} ${esc(f.pseudo)}</p></div></div>
+  return `<article class="ouvrage"><div class="tete">${f.photo?`<img class="photo" src="${esc(f.photo)}" alt="Photo de ${esc(nom)}">`:''}<div><h1>${esc(nom)}</h1><p class="soft">${esc(f.pays)} ${esc(f.pseudo)}</p></div></div>
   <dl>${f.meilleurTournoi?stat('Meilleur résultat en tournoi',esc(f.meilleurTournoi)):''}
-  ${best?stat('Meilleur rang au ladder',`${best.rank}e en ${best.mode.toLowerCase()}`)+stat('Meilleur rating relevé',Math.max(...res.map(r=>r.rating)).toFixed(1)):''}</dl>
+  ${best?stat('Meilleur top au ladder',`Top ${best.rank} (${best.mode.toLowerCase()})`):''}</dl>
   ${f.palmares?.length?`<h3>Palmarès</h3><ul>${f.palmares.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  ${res.length?'<h3>Ladder</h3>'+table(['Saison','Mode','Rang','Rating','V / N / D'],res.map(r=>`<tr><td>${esc(r.saison)}</td><td>${r.mode}</td><td>${r.rank}</td><td>${r.rating.toFixed(1)}</td><td>${r.wins} / ${r.draws??0} / ${r.losses}</td></tr>`))
+  ${res.length?'<h3>Ladder</h3>'+table(['Saison','Mode','Top','V / N / D'],res.map(r=>`<tr><td>${esc(r.saison)}</td><td>${r.mode}</td><td>Top ${r.rank}</td><td>${r.wins} / ${r.draws??0} / ${r.losses}</td></tr>`))
     :`<p class="soft">${f.nom&&!f.id?'Compte ladder pas encore relié.':'Aucune ligne de ladder trouvée pour ce compte.'}</p>`}
   ${erreurs.length?`<p class="erreur">${esc(erreurs[0])}</p>`:''}
-  ${f.source?`<p><a href="${esc(f.source)}">Source du résultat</a></p>`:''}`;
+  ${f.source?`<p><a href="${esc(f.source)}">Source du résultat</a></p>`:''}</article>`;
 }
 let tour=0;
 async function afficher(silencieux){
@@ -113,7 +125,7 @@ async function afficher(silencieux){
     vue.innerHTML=h;
     const i=vue.querySelector('input');
     if(i){
-      i.oninput=()=>vue.querySelectorAll('tr:has(td),.carte,.mon').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(i.value.toLowerCase()));
+      i.oninput=()=>vue.querySelectorAll('tr:has(td),.case,.mon').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(i.value.toLowerCase()));
       if(silencieux&&saisi){i.value=saisi;i.oninput()}
     }
   }catch(e){
