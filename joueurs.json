@@ -69,11 +69,12 @@
   },
   "shoma-honami": {
     "nom": "Shoma Honami",
-    "meilleurTournoi": "3e-4e, International Amérique du Nord 2026",
+    "meilleurTournoi": "Champion du monde 2015",
     "palmares": [
+      "Champion du monde 2015",
       "3e-4e, International Amérique du Nord 2026"
     ],
-    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/North_America/2026/VGC"
+    "source": "https://victoryroad.pro/2026-japan/"
   },
   "marco-silva": {
     "nom": "Marco Silva",
@@ -119,5 +120,157 @@
       "1er, Régional de Santiago 2026"
     ],
     "source": "https://liquipedia.net/pokemon/Pokemon_Championships/Regional/Santiago/2026/VGC"
+  },
+  "giovanni-cischke": {
+    "nom": "Giovanni Cischke",
+    "meilleurTournoi": "Champion du monde 2025",
+    "palmares": [
+      "Champion du monde 2025"
+    ],
+    "source": "https://www.pokemon.com/us/pokemon-news/2025-pokemon-world-championships-event-results"
+  },
+  "shohei-kimura": {
+    "nom": "Shohei Kimura",
+    "meilleurTournoi": "Champion du monde 2023",
+    "palmares": [
+      "Champion du monde 2023"
+    ],
+    "source": "https://victoryroad.pro/2026-japan/"
+  },
+  "ko-tsukide": {
+    "nom": "Ko Tsukide",
+    "meilleurTournoi": "Champion du monde Seniors 2019",
+    "palmares": [
+      "Champion du monde Seniors 2019"
+    ],
+    "source": "https://liquipedia.net/pokemon/Ko_Tsukide"
+  },
+  "vikram-thiagarajan": {
+    "nom": "Vikram Thiagarajan",
+    "meilleurTournoi": "Champion du monde Seniors 2026",
+    "palmares": [
+      "Champion du monde Seniors 2026"
+    ],
+    "source": "https://www.pokemon.com/us/play-pokemon/worlds/2026/event-results"
+  },
+  "hirofumi-kimura": {
+    "nom": "Hirofumi Kimura",
+    "meilleurTournoi": "3e-4e, Championnats du monde 2025",
+    "palmares": [
+      "3e-4e, Championnats du monde 2025"
+    ],
+    "source": "https://www.pokemon.com/us/pokemon-news/2025-pokemon-world-championships-event-results"
+  },
+  "stefano-greppi": {
+    "nom": "Stefano Greppi",
+    "meilleurTournoi": "7e, Championnats du monde 2026",
+    "palmares": [
+      "7e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "giovanni-piscitelli": {
+    "nom": "Giovanni Piscitelli",
+    "meilleurTournoi": "8e, Championnats du monde 2026",
+    "palmares": [
+      "8e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "cary-d-ortona": {
+    "nom": "Cary D'Ortona",
+    "meilleurTournoi": "11e, Championnats du monde 2026",
+    "palmares": [
+      "11e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "navjit-joshi": {
+    "nom": "Navjit Joshi",
+    "meilleurTournoi": "13e, Championnats du monde 2026",
+    "palmares": [
+      "13e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "justin-tang": {
+    "nom": "Justin Tang",
+    "meilleurTournoi": "14e, Championnats du monde 2026",
+    "palmares": [
+      "14e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "simone-sanvito": {
+    "nom": "Simone Sanvito",
+    "meilleurTournoi": "22e, Championnats du monde 2026",
+    "palmares": [
+      "22e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "dawei-si": {
+    "nom": "Si Dawei",
+    "meilleurTournoi": "24e, Championnats du monde 2026",
+    "palmares": [
+      "24e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "rahim-farzan": {
+    "nom": "Rahim Farzan",
+    "meilleurTournoi": "28e, Championnats du monde 2026",
+    "palmares": [
+      "28e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "kiran-singh": {
+    "nom": "Kiran Singh",
+    "meilleurTournoi": "30e, Championnats du monde 2026",
+    "palmares": [
+      "30e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "jonathan-marston": {
+    "nom": "Jonathan Marston",
+    "meilleurTournoi": "31e, Championnats du monde 2026",
+    "palmares": [
+      "31e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "taran-birdee": {
+    "nom": "Taran Birdee",
+    "meilleurTournoi": "19e, Championnats du monde 2026",
+    "palmares": [
+      "19e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "raghav-malaviya": {
+    "nom": "Raghav Malaviya",
+    "meilleurTournoi": "20e, Championnats du monde 2026",
+    "palmares": [
+      "20e, Championnats du monde 2026"
+    ],
+    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+  },
+  "izhaq-hoggui": {
+    "nom": "Izhaq Hoggui",
+    "meilleurTournoi": "4e Juniors, Championnats du monde 2026",
+    "palmares": [
+      "4e Juniors, Championnats du monde 2026"
+    ],
+    "source": "https://www.pokemon.com/us/play-pokemon/worlds/2026/event-results"
+  },
+  "leo-fontvieille": {
+    "nom": "Léo Fontvieille",
+    "meilleurTournoi": "5e Seniors, Championnats du monde 2026",
+    "palmares": [
+      "5e Seniors, Championnats du monde 2026"
+    ],
+    "source": "https://www.pokemon.com/us/play-pokemon/worlds/2026/event-results"
   }
 }
