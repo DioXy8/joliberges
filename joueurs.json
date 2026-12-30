@@ -211,11 +211,12 @@
   },
   "dawei-si": {
     "nom": "Si Dawei",
-    "meilleurTournoi": "24e, Championnats du monde 2026",
+    "meilleurTournoi": "Top 8, International Amérique du Nord 2026",
     "palmares": [
+      "Top 8, International Amérique du Nord 2026",
       "24e, Championnats du monde 2026"
     ],
-    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/International/North_America/2026/VGC"
   },
   "rahim-farzan": {
     "nom": "Rahim Farzan",
@@ -251,11 +252,12 @@
   },
   "raghav-malaviya": {
     "nom": "Raghav Malaviya",
-    "meilleurTournoi": "20e, Championnats du monde 2026",
+    "meilleurTournoi": "Vainqueur, Régional de Las Vegas 2027",
     "palmares": [
+      "Vainqueur, Régional de Las Vegas 2027",
       "20e, Championnats du monde 2026"
     ],
-    "source": "https://championships.pokemon.com/en-us/events/worlds/2026/san-francisco?pillar=vg&division=masters"
+    "source": "https://liquipedia.net/pokemon/Pokemon_Championships/Regional/Las_Vegas/2027/VGC"
   },
   "izhaq-hoggui": {
     "nom": "Izhaq Hoggui",
@@ -272,5 +274,53 @@
       "5e Seniors, Championnats du monde 2026"
     ],
     "source": "https://www.pokemon.com/us/play-pokemon/worlds/2026/event-results"
+  },
+  "louis-fontvieille": {
+    "nom": "Louis Fontvieille",
+    "meilleurTournoi": "Vainqueur, Régional de Nice 2027",
+    "palmares": [
+      "Vainqueur, Régional de Nice 2027"
+    ],
+    "source": "https://victoryroad.pro/2027-nice/"
+  },
+  "antoine-guyader": {
+    "nom": "Antoine Guyader",
+    "meilleurTournoi": "Vainqueur, Régional de Stuttgart 2027",
+    "palmares": [
+      "Vainqueur, Régional de Stuttgart 2027"
+    ],
+    "source": "https://championships.pokemon.com/fr-fr/events/regionals/2027/stuttgart"
+  },
+  "adam-cherfaoui": {
+    "nom": "Adam Cherfaoui",
+    "meilleurTournoi": "4e, Régional de Stuttgart 2027",
+    "palmares": [
+      "4e, Régional de Stuttgart 2027"
+    ],
+    "source": "https://championships.pokemon.com/fr-fr/events/regionals/2027/stuttgart"
+  },
+  "theotime-massaut": {
+    "nom": "Théotime Massaut",
+    "meilleurTournoi": "Top 16, Championnats du monde 2025",
+    "palmares": [
+      "Top 16, Championnats du monde 2025"
+    ],
+    "source": "https://victoryroad.pro/2027-nice/"
+  },
+  "hippolyte-bernard": {
+    "nom": "Hippolyte Bernard",
+    "meilleurTournoi": "Top 16, Championnats du monde 2022",
+    "palmares": [
+      "Top 16, Championnats du monde 2022"
+    ],
+    "source": "https://victoryroad.pro/2027-nice/"
+  },
+  "rayan-guezi": {
+    "nom": "Rayan Guezi",
+    "meilleurTournoi": "Top 8, Régional de Stuttgart 2025",
+    "palmares": [
+      "Top 8, Régional de Stuttgart 2025"
+    ],
+    "source": "https://standings.stalruth.dev/2025/regional-stuttgart/masters/58/"
   }
 }
